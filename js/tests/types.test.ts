@@ -50,10 +50,13 @@ describe('SDK Types and Enums', () => {
 
     it('should have all supported languages', () => {
       // Update this count when Language gains/loses a member, alongside the
-      // backend's own language list (pkg/orchestrator's Language type). Nine
-      // since the Versa 2.0 release: the languages the voice model serves.
+      // backend's own language list (GET /languages, lokutor_tts pkg/api/languages.go). Nine since the
+      // Versa 2.0 release; 22 since 2026-11-30: Spanish by region (es-ES ... es-419) and the four text to
+      // speech speaks only (nl, pl, ro, ru), plain "es" kept.
       const languages = Object.values(Language);
-      expect(languages).toHaveLength(9);
+      expect(languages).toHaveLength(22);
+      expect(languages).toEqual(expect.arrayContaining(['es', 'es-ES', 'es-MX', 'es-AR', 'es-CO', 'es-CL', 'es-PE',
+        'es-VE', 'es-PR', 'es-419', 'nl', 'pl', 'ro', 'ru']));
     });
   });
 

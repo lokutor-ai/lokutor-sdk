@@ -71,7 +71,8 @@ export type VoiceId = VoiceStyle | (string & {});
 /**
  * Languages Lokutor supports.
  *
- * Nine, as of the Versa 2.0 rollout. The previous list carried 32 entries — Japanese, Chinese,
+ * The nine a voice agent understands and speaks, Spanish by region (since 2026-11-30), and four more text to
+ * speech speaks (Dutch, Polish, Romanian, Russian). Nine, as of the Versa 2.0 rollout. The previous list carried 32 entries — Japanese, Chinese,
  * Arabic, Russian and more — that no shipped model was trained to speak, and omitted Catalan,
  * Galician and Basque, which it speaks well. Every one of these except English has a trained
  * language token in the model; English is its unmarked base case.
@@ -88,6 +89,22 @@ export enum Language {
   FRENCH = "fr",
   ITALIAN = "it",
   GERMAN = "de",
+  /** Spanish by region (since 2026-11-30): each speaks with its region's accent, and a voice agent is told which
+   * Spanish to speak. Plain `SPANISH` ("es") is still accepted and speaks as Spain. */
+  SPANISH_SPAIN = "es-ES",
+  SPANISH_MEXICO = "es-MX",
+  SPANISH_ARGENTINA = "es-AR",
+  SPANISH_COLOMBIA = "es-CO",
+  SPANISH_CHILE = "es-CL",
+  SPANISH_PERU = "es-PE",
+  SPANISH_VENEZUELA = "es-VE",
+  SPANISH_PUERTO_RICO = "es-PR",
+  SPANISH_LATIN_AMERICA = "es-419",
+  /** Text to speech only: a voice agent speaks these but does not yet understand callers in them. */
+  DUTCH = "nl",
+  POLISH = "pl",
+  ROMANIAN = "ro",
+  RUSSIAN = "ru",
 }
 
 /**

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-11-30
+
+- `Language` gains Spanish by region: `SPANISH_SPAIN` (`es-ES`), `SPANISH_MEXICO`, `SPANISH_ARGENTINA`, `SPANISH_COLOMBIA`,
+  `SPANISH_CHILE`, `SPANISH_PERU`, `SPANISH_VENEZUELA`, `SPANISH_PUERTO_RICO` and `SPANISH_LATIN_AMERICA` (`es-419`). Each
+  speaks with its region's accent and a voice agent is told which Spanish to speak; `SPANISH` (`es`) still works and
+  speaks as Spain. Also `DUTCH`, `POLISH`, `ROMANIAN` and `RUSSIAN`, which text to speech speaks (a voice agent speaks
+  them but does not yet understand callers in them). `GET /languages` lists them.
+
 ## [1.10.0] - 2026-11-04
 
 - Bring your own LLM or agent (https://docs.lokutor.com/guides/bring-your-own-llm). `onLlmRequest(messages, tools, signal)`
