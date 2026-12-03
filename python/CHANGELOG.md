@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-03
+
+- `LiveCaptionsClient`: live captions (`"mode":"captions"` on `/ws/translate`, early access: ask us to enable it for
+  your account). One speaker written in up to 10 languages at once over one connection, text only. Each language's
+  line grows while the speaker talks and is replaced by the whole sentence, translated again with context, at the
+  pause; the client keeps the lines, so `on_caption(line)` always carries the full text to show for (`seq`,
+  `language`). `start()` captures the microphone, `start(microphone=False)` lets you `send_audio()` yourself;
+  `end()` finishes the sentence in progress; `captions(language)` and `transcript()` return everything so far.
+  https://docs.lokutor.com/api-reference/live-translation#captions-mode
+
 ## [1.9.0] - 2026-11-30
 
 - `Language` gains Spanish by region: `SPANISH_SPAIN` (`es-ES`), `SPANISH_MEXICO`, `SPANISH_ARGENTINA`, `SPANISH_COLOMBIA`,

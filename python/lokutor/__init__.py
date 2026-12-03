@@ -12,6 +12,7 @@ from .client import (
     simple_tts,
     simple_transcribe,
 )
+from .live_captions import LiveCaptionsClient, LiveCaptionsError, CaptionLine, CaptionTranscript
 from .config import VoiceStyle, Language, Viseme
 from .audio_utils import (
     pcm16_to_float32,
@@ -34,6 +35,10 @@ __all__ = [
     "simple_conversation",
     "simple_tts",
     "simple_transcribe",
+    "LiveCaptionsClient",
+    "LiveCaptionsError",
+    "CaptionLine",
+    "CaptionTranscript",
     "VoiceStyle",
     "Language",
     "Viseme",

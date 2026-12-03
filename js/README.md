@@ -63,6 +63,27 @@ await client.synthesize({
 });
 ```
 
+## Live captions
+
+One speaker, written live in several languages at once (early access: ask us to enable it for your account).
+
+```typescript
+import { LiveCaptionsClient } from '@lokutor/sdk';
+
+const captions = new LiveCaptionsClient({
+  apiKey: ticket,                       // in a browser, a short-lived wst_ ticket
+  sourceLanguage: 'es',
+  targetLanguages: ['en', 'fr', 'de'],
+  onCaption: (line) => show(line.language, line.seq, line.text, line.final),
+});
+await captions.connect();               // microphone; connect(false) + sendAudio(pcm) for your own audio
+// ...
+await captions.end();                   // finishes the sentence in progress in every language
+```
+
+Each language's line grows while the speaker talks and is replaced by the whole sentence at the pause;
+`line.text` is always the full text to show. [Captions mode](https://docs.lokutor.com/api-reference/live-translation#captions-mode).
+
 ## Using the SDK in a browser without exposing your key
 
 Never ship an API key in browser code. Mint a short-lived ticket on your server and let the SDK fetch a
