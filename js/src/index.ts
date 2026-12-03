@@ -43,3 +43,11 @@ export type {
   TranscribeSegment,
   SpeechToTextOptions,
 } from './types';
+export { LiveCaptionsClient, LIVE_CAPTIONS_URL } from './live-captions';
+export type {
+  LiveCaptionsOptions,
+  LiveCaptionsReady,
+  CaptionLine,
+  CaptionTranscript,
+  CaptionLatency,
+} from './live-captions';

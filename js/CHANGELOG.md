@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-03
+
+- `LiveCaptionsClient`: live captions (`"mode":"captions"` on `/ws/translate`, early access: ask us to enable it for
+  your account). One speaker written in up to 10 languages at once over one connection, text only. Each language's
+  line grows while the speaker talks and is replaced by the whole sentence, translated again with context, at the
+  pause; the client keeps the lines, so `onCaption(line)` always carries the full text to show for (`seq`,
+  `language`). `connect()` captures the microphone, `connect(false)` lets you `sendAudio()` yourself; `end()` finishes
+  the sentence in progress; `captions(language)` and `transcript()` return everything so far.
+  https://docs.lokutor.com/api-reference/live-translation#captions-mode
+
 ## [1.11.0] - 2026-11-30
 
 - `Language` gains Spanish by region: `SPANISH_SPAIN` (`es-ES`), `SPANISH_MEXICO`, `SPANISH_ARGENTINA`, `SPANISH_COLOMBIA`,

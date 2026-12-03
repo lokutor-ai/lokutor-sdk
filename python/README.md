@@ -94,6 +94,25 @@ client.synthesize(
 )
 ```
 
+### Live captions
+
+One speaker, written live in several languages at once (early access: ask us to enable it for your account).
+
+```python
+from lokutor import LiveCaptionsClient
+
+def show(line):
+    print(f"[{line.language} #{line.seq}{' final' if line.final else ''}] {line.text}")
+
+client = LiveCaptionsClient(api_key, source_language="es", target_languages=["en", "fr", "de"], on_caption=show)
+client.start()                 # microphone; start(microphone=False) + client.send_audio(pcm) for your own audio
+...
+client.end()                   # finishes the sentence in progress in every language
+```
+
+Each language's line grows while the speaker talks and is replaced by the whole sentence at the pause;
+`line.text` is always the full text to show. [Captions mode](https://docs.lokutor.com/api-reference/live-translation#captions-mode).
+
 ## Configuration
 
 ### Voice Styles
